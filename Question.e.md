@@ -6,20 +6,20 @@
 <>：引用的是编译器的类库路径里面的头文件
 “”：引用的是程序目录的相对路径中的头文件，在程序目录的相对路径中找不到该头文件时会继续在类库路径里面搜寻该头文件。
 * 4. 如何防止头文件被重复编译：
-+ 方法一：用#ifndef/#define/#endif的方式
+ + 方法一：用#ifndef/#define/#endif的方式
 ```
 #ifndef THIS_HEADER
 #define THIS_HEADER
 //一些头文件的定义
 #endif
 ```
-+ 方法2：C++11中引入了#pragma预处理质量（preprocessor directive）。可以在代码的头文件中定义定义以下语句
+ + 方法2：C++11中引入了#pragma预处理质量（preprocessor directive）。可以在代码的头文件中定义定义以下语句
 ```
 #pragma once  //指示该头文件应该只被编译一次
 ```
-+ 以上两种方法可以避免头文件被多次包含，头文件中定义的变量不存在重复声明或定义。
-+ 防止重复引用的方法就是在每个头文件中加上ifndef/define/endif条件编译语句或者#progma once语句。
-+ 头文件重复引用是指一个头文件在同一个CPP文件中被include了多次，这种错误常常是由于include嵌套造成的。
+ + 以上两种方法可以避免头文件被多次包含，头文件中定义的变量不存在重复声明或定义。
+ + 防止重复引用的方法就是在每个头文件中加上ifndef/define/endif条件编译语句或者#progma once语句。
+ + 头文件重复引用是指一个头文件在同一个CPP文件中被include了多次，这种错误常常是由于include嵌套造成的。
 * 5. 写两个数相加的模板函数
 ```
 template <typename T>
