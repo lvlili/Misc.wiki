@@ -6,11 +6,14 @@
 <>：引用的是编译器的类库路径里面的头文件
 “”：引用的是程序目录的相对路径中的头文件，在程序目录的相对路径中找不到该头文件时会继续在类库路径里面搜寻该头文件。
 * 如何防止头文件被重复编译：
-
++ 方法一：用#ifndef/#define/#endif的方式
 ```
-double x, y, z;
-...
-int sum1{x+y+z}; //error! sum of doubles may not be expressible as int
-int sum2(x+y+z); //okay
-int sum3 = x+y+z; // ditto
+#ifndef THIS_HEADER
+#define THIS_HEADER
+//一些头文件的定义
+#endif
+```
++ 方法2：C++11中引入了#pragma预处理质量（preprocessor directive）。可以在代码的头文件中定义定义以下语句
+```
+#pragma once  //指示该头文件应该只被编译一次
 ```
