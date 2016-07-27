@@ -80,3 +80,16 @@ static的函数可以为const的吗？
 借助别的存储结构，放到multi_set里面
 用堆
 
+* 编译器如何对函数返回值做优化的
+* 右值引用，std::forward与std::map
+* 移动操作的具体实现过程
+* 对vector执行移动操作，具体过程？即vector v1 = v2；
+* Map是什么数据结构实现的？ 为什么要采用该种数据结构
+* Map与unorded_map实现上的区别
+* 智能指针：
+Unique_ptr 使用方式，new与make_unique有什么区别，工作中是如何用到的
+Shared_ptr使用方式，new与make_shared有什么区别
+* Lambda的具体实现过程，即编译的时候。。。
+函数指针可以指向lambda吗
+成员函数指针的使用方法，如何使用
+成员函数指针是否可以实现多态？
